@@ -1,12 +1,11 @@
 import React, { useEffect } from 'react';
-import { X, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { TreasureChestSvg } from './TreasureChestSvg';
 import { CHEST_APP_CONFIG, handleContinueClick } from '../config';
 
 interface CompletionModalProps {
   isOpen: boolean;
-  onClose: () => void;
 }
 
 interface CelebratorySpark {
@@ -31,7 +30,7 @@ const MODAL_SPARKS: CelebratorySpark[] = [
   { id: 7, left: '76%', top: '44%', color: '#F04E18', size: 4, tx: '22px', ty: '-30px', dur: '2.6s', delay: '0.9s' },
 ];
 
-export const CompletionModal: React.FC<CompletionModalProps> = ({ isOpen, onClose }) => {
+export const CompletionModal: React.FC<CompletionModalProps> = ({ isOpen }) => {
   useEffect(() => {
     if (!isOpen) return;
 
@@ -88,23 +87,11 @@ export const CompletionModal: React.FC<CompletionModalProps> = ({ isOpen, onClos
       role="dialog"
       aria-modal="true"
       aria-labelledby="completion-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B0E14]/75 backdrop-blur-md animate-backdrop-in"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B0E14]/80 backdrop-blur-md animate-backdrop-in"
     >
       <div className="relative w-full max-w-[395px] rounded-3xl bg-[#161C27] border-2 border-[#F04E18] shadow-[0_0_55px_rgba(240,78,24,0.42),0_25px_60px_rgba(0,0,0,0.8)] text-center overflow-hidden animate-modal-in">
         {/* Faixa superior vibrante estilo barra laranja MaxBet */}
         <div className="relative bg-gradient-to-r from-[#E6490E] via-[#F04E18] to-[#FF6624] pt-5 pb-4 px-5 border-b border-white/15">
-          {/* Botão discreto para fechar */}
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Fechar janela"
-            className="absolute top-3 right-3 z-20 p-1.5 rounded-full text-white/80 hover:text-white hover:bg-black/20 transition-colors cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
 
           {/* Partículas comemorativas douradas e laranjas */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">

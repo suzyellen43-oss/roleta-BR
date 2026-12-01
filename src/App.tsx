@@ -9,25 +9,55 @@ import { PlayerWinNotifications } from './components/PlayerWinNotifications';
 import { ChestVisualState } from './components/TreasureChestSvg';
 import { CHEST_APP_CONFIG } from './config';
 
+interface LockedPopupState {
+  completed: boolean;
+  openedChestIds: number[];
+}
+
+function loadLockedPopupState(): LockedPopupState {
+  try {
+    localStorage.removeItem('chest_experience_state_v1');
+    const raw = localStorage.getItem(CHEST_APP_CONFIG.STORAGE_KEY);
+    if (!raw) return { completed: false, openedChestIds: [] };
+
+    const parsed = JSON.parse(raw) as Partial<LockedPopupState>;
+    if (!parsed.completed) return { completed: false, openedChestIds: [] };
+
+    const validIds = Array.isArray(parsed.openedChestIds)
+      ? parsed.openedChestIds
+          .filter(
+            (id): id is number =>
+              typeof id === 'number' &&
+              Number.isInteger(id) &&
+              id >= 1 &&
+              id <= CHEST_APP_CONFIG.TOTAL_CHESTS
+          )
+          .slice(0, CHEST_APP_CONFIG.TOTAL_KEYS)
+      : [1, 2, 3];
+
+    return {
+      completed: true,
+      openedChestIds: validIds.length >= CHEST_APP_CONFIG.TOTAL_KEYS ? validIds : [1, 2, 3],
+    };
+  } catch {
+    return { completed: false, openedChestIds: [] };
+  }
+}
+
 export default function App() {
-  const [openedChestIds, setOpenedChestIds] = useState<number[]>([]);
+  const [openedChestIds, setOpenedChestIds] = useState<number[]>(
+    () => loadLockedPopupState().openedChestIds
+  );
   const [animatingChestId, setAnimatingChestId] = useState<number | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(
+    () => loadLockedPopupState().completed
+  );
 
   const animationTimeoutRef = useRef<number | null>(null);
   const modalTimeoutRef = useRef<number | null>(null);
   const isLockedRef = useRef<boolean>(false);
 
   const keysRemaining = Math.max(0, CHEST_APP_CONFIG.TOTAL_KEYS - openedChestIds.length);
-
-  // Garantir início limpo sem estado residual bloqueando os baús
-  useEffect(() => {
-    try {
-      localStorage.removeItem(CHEST_APP_CONFIG.STORAGE_KEY);
-    } catch {
-      // Ignorar se localStorage estiver indisponível
-    }
-  }, []);
 
   // Limpar timeouts pendentes ao desmontar
   useEffect(() => {
@@ -62,6 +92,15 @@ export default function App() {
 
         if (isThirdAttempt) {
           modalTimeoutRef.current = window.setTimeout(() => {
+            try {
+              const payload: LockedPopupState = {
+                completed: true,
+                openedChestIds: nextOpened,
+              };
+              localStorage.setItem(CHEST_APP_CONFIG.STORAGE_KEY, JSON.stringify(payload));
+            } catch {
+              // Ignorar se localStorage estiver indisponível
+            }
             setIsModalOpen(true);
           }, CHEST_APP_CONFIG.MODAL_REVEAL_DELAY_MS);
         }
@@ -216,11 +255,8 @@ export default function App() {
         </footer>
       </main>
 
-      {/* Pop-up de conclusão após 3ª tentativa */}
-      <CompletionModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
+      {/* Pop-up de conclusão após 3ª tentativa (sem botão de fechar) */}
+      <CompletionModal isOpen={isModalOpen} />
     </div>
   );
 }

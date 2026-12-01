@@ -95,7 +95,7 @@ export const CHEST_APP_CONFIG = {
   TOTAL_CHESTS: 6,
   CHEST_OPEN_ANIMATION_MS: 780,
   MODAL_REVEAL_DELAY_MS: 650,
-  STORAGE_KEY: 'chest_experience_state_v1',
+  STORAGE_KEY: 'chest_experience_popup_locked_v2',
 } as const;
 
 export function handleContinueClick(
