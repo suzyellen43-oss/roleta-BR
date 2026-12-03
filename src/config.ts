@@ -30,10 +30,10 @@ export const CHEST_APP_CONFIG = {
     CHEST_OPENED_TAG: 'ABERTO',
     CHEST_PRIZE_TAG: 'PREMIADO',
     CHEST_EMPTY_TEXT: 'Vazio',
-    CHEST_PRIZE_TEXT: 'Melhor prêmio: 60 rodadas grátis de R$ 2,00',
+    CHEST_PRIZE_TEXT: 'Melhor prêmio: 80 rodadas grátis de R$ 2,00',
     CHEST_PRIZE_LINES: [
       'Melhor prêmio:',
-      '60 rodadas grátis',
+      '80 rodadas grátis',
       'de R$ 2,00',
     ],
     STATUS_INITIAL: 'Escolha um baú para usar sua primeira chave.',
@@ -48,10 +48,10 @@ export const CHEST_APP_CONFIG = {
    * Textos configuráveis do pop-up de conclusão
    */
   MODAL_TEXTS: {
-    TITLE: 'Melhor prêmio: 60 rodadas grátis de R$ 2,00',
+    TITLE: 'Melhor prêmio: 80 rodadas grátis de R$ 2,00',
     TITLE_LINES: [
       'Melhor prêmio:',
-      '60 rodadas grátis',
+      '80 rodadas grátis',
       'de R$ 2,00',
     ],
     RULES: [
